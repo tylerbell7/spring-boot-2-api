@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonView;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import org.springframework.hateoas.ResourceSupport;
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @ApiModel("This model is used to create a order")
 @Entity
