@@ -6,9 +6,9 @@ import com.sdet.auto.springboot2api.model.User;
 import com.sdet.auto.springboot2api.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.Link;
-import org.springframework.hateoas.Resource;
-import org.springframework.hateoas.Resources;
-import org.springframework.hateoas.mvc.ControllerLinkBuilder;
+import org.springframework.hateoas.EntityModel;
+import org.springframework.hateoas.CollectionModel;
+import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import javax.validation.constraints.Min;
+import jakarta.validation.constraints.Min;
 import java.util.List;
 import java.util.Optional;
 
@@ -30,12 +30,12 @@ public class UserHateoasController {
     private UserService userService;
 
     @GetMapping
-    public Resources<User> getAllUsers() {
+    public CollectionModel<User> getAllUsers() {
         List<User> allUsers = userService.getAllUsers();
         // loop thru and add selflink for all users
         for(User user : allUsers) {
             Long userId = user.getUserId();
-            Link selflink = ControllerLinkBuilder.linkTo(this.getClass()).slash(userId).withSelfRel();
+            Link selflink = WebMvcLinkBuilder.linkTo(this.getClass()).slash(userId).withSelfRel();
             user.add(selflink);
 
             // Relationship link with getAllOrders
