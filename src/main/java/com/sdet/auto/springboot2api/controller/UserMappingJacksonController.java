@@ -12,7 +12,7 @@ import org.springframework.http.converter.json.MappingJacksonValue;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-import javax.validation.constraints.Min;
+import jakarta.validation.constraints.Min;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
