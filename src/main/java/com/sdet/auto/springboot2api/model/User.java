@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonView;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import org.springframework.hateoas.ResourceSupport;
+import org.springframework.hateoas.RepresentationModel;
 import javax.persistence.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.Size;
@@ -19,7 +19,7 @@ import java.util.List;
 @Table(name = "user") // this will be the name of the table.  Defaults to the entity name if name field not defined
 //@JsonIgnoreProperties({"firstname", "lastname"}) -- this is part of static filtering @JsonIgnore (please see that commit)
 //@JsonFilter("userFilter") -- this is for MappingJacksonValue filtering
-public class User extends ResourceSupport {
+public class User extends RepresentationModel<User> {
 
     @ApiModelProperty(notes = "Auto generated unique id", required = true, position = 1)
     @Id // this annotation will make variable as a primary key

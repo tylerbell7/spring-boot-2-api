@@ -4,13 +4,13 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonView;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import org.springframework.hateoas.ResourceSupport;
+import org.springframework.hateoas.RepresentationModel;
 import javax.persistence.*;
 
 @ApiModel("This model is used to create a order")
 @Entity
 @Table(name = "orders")
-public class Order extends ResourceSupport {
+public class Order extends RepresentationModel<Order> {
 
     @ApiModelProperty(notes = "Auto generated unique id", required = true, position = 1)
     @Id
